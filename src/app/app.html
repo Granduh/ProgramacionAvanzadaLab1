@@ -1,0 +1,18 @@
+<h1>
+  <app-progress-bar [progress]="counterProgress"></app-progress-bar>
+  <app-countdown
+    #countdown
+    [init]="totalCountdown"
+    (onDecrease)="updateProgress($event)"
+    (onComplete)="countDownFinished()"
+  >
+  </app-countdown>
+  <div class="initInput">
+    <label for="">Inicia en:</label>
+    <input type="text" id="totalCountdown" [(ngModel)]="totalCountdown" />
+  </div>
+  <button (click)="countdown.startCountdown(); counterProgress = 0">Reiniciar</button>
+
+  <app-counter-display [count]="clickCounter"></app-counter-display>
+  <app-counter-button (counterClick)="handleButtonClick($event)"></app-counter-button>
+</h1>
